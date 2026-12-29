@@ -1,0 +1,27 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Run Python Code') {
+            steps {
+                echo 'Running Python code...'
+                sh 'python hw.py'
+            } 
+        }
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t my-python-app .'
+            }
+        }
+        stage('list Docker Images') {
+            steps {
+                echo 'Listing Docker images...'
+                sh 'docker images'
+            }
+        } 
+
+       
+    }
+}
