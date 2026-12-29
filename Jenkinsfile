@@ -26,5 +26,11 @@ pipeline {
                 sh 'docker images'
             }
         }
+        stage ('Run Docker Container') {
+            steps {
+                echo 'Running Docker container...'
+                sh 'docker run my-python-app:Build-$BUILD_NUMBER'
+            }
+        }
     }
 }
